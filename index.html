@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming soon</title>
+  <meta name="description" content="Something is on its way.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23d97757'/></svg>">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --fg: #1f1e1c;
+      --muted: #6b6862;
+      --accent: #d97757;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --fg: #ecebe7; --muted: #9a968e; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main { max-width: 34rem; text-align: center; }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent);
+      margin: 0 auto 2rem;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .35; transform: scale(.8); }
+    }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    h1 {
+      font-size: clamp(1.9rem, 6vw, 3rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    p { margin-top: 1rem; color: var(--muted); font-size: 1.05rem; }
+    footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="dot" aria-hidden="true"></div>
+    <h1 id="domain">Coming soon</h1>
+    <p>Something is being built here. Check back soon.</p>
+    <footer>&copy; <span id="year">2026</span></footer>
+  </main>
+  <script>
+    // Show the domain name automatically, so this page works on any domain unchanged.
+    var host = location.hostname.replace(/^www\./, "");
+    if (host && host !== "localhost" && !host.endsWith(".github.io")) {
+      document.getElementById("domain").textContent = host;
+      document.title = host + " · Coming soon";
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
